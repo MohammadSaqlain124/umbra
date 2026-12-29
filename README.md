@@ -76,7 +76,20 @@ python cli.py --lat 28.61 --lon 77.21 --from 2024 --to 2030
 python cli.py --lat 28.61 --lon 77.21 --from 2024 --to 2030 --timeline
 ```
 
-Explore the capabilities through the examples:
+Run the website and API (build the catalogue first):
+
+```bash
+uvicorn app:app --reload
+```
+
+Then open http://127.0.0.1:8000. The API has two main routes:
+
+| Route | What it returns |
+|---|---|
+| `GET /api/eclipses?lat=&lon=&year_from=&year_to=` | solar and lunar eclipses for a location, up to 20 years at a time |
+| `GET /api/path?jd=` | the centre line and edges of a solar eclipse path |
+
+There are also example scripts:
 
 ```bash
 python -m examples.solar_preview     # every solar eclipse, classified, with gamma
@@ -100,8 +113,6 @@ clamps requests to it.
 
 ## Known limitations
 
-The edges are real, so they're worth stating plainly:
-
 - **Hybrid classification is provisional.** A hybrid eclipse is defined by its type flipping between total and annular along the path; umbra currently flags it from the razor-thin Sun/Moon size margin at greatest eclipse, rather than confirming the flip along the full path.
 - **Path width flares at the sunrise/sunset limbs.** The simple ground-projection overstates the band where the umbra lifts off Earth at a grazing angle; published maps taper these ends.
 - **Far-future predictions carry ΔT uncertainty.** Earth's rotation is only extrapolated for the future — by AD 3000 the uncertainty is on the order of tens of minutes, which shifts a solar path by hundreds of kilometres.
@@ -110,8 +121,13 @@ The edges are real, so they're worth stating plainly:
 
 - Persist solar eclipses into the catalogue and unify the CLI — one query for lunar *and* solar.
 - Refine hybrid detection and limb tapering along the path.
-- An interactive, multi-eclipse web front-end.
+- Compare several eclipses at once on the website.
+- Automated tests against published eclipse data.
 
 ## Built with
 
 Python · [Skyfield](https://rhodesmill.org/skyfield/) · NumPy · JPL DE ephemerides · SQLite · [folium](https://python-visualization.github.io/folium/)
+
+## Author
+
+Mohd Saqlain Hussain
